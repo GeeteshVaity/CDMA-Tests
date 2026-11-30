@@ -1,0 +1,634 @@
+Wireless Communications Quiz
+
+Questions (Week 0 - Week 8)
+
+Week 0
+
+    1. Orthogonal Frequency Division Multiplexing (OFDM) technology is used in which
+          of the following system(s)
+               a) LTE
+               b) All of these (Correct)
+               c) 5G-NR
+               d) 802.11ax
+
+    2. The bandwidth of the 2G GSM signal is
+               a) 200 Hz
+               b) 200 kHz (Correct)
+               c) 20 kHz
+               d) 2 MHz
+
+    3. The waveform employed in an HSDPA system is
+               a) Time Division for Multiple Access (TDMA)
+               b) Frequency Division for Multiple Access (FDMA)
+               c) Code Division for Multiple Access (CDMA) (Correct)
+               d) Orthogonal Frequency Division Multiple Access (OFDMA)
+
+    4. The probability density function of the Gaussian random variable X with
+          zero-mean and variance ² = 1 is given as
+               a) (2/) e^(-2x²), - < x < 
+               b) (1/(2)) e^(-2x²), - < x < 
+               c) (1/) e^(-x²), - < x < 
+               d) (1/(2)) e^(-x²/2), - < x <  (Correct)
+
+    5. When a Gaussian random process is input to an LTI system, the output random
+          process is
+               a) Gaussian (Correct)
+               b) Exponential
+               c) White
+               d) Laplacian
+
+    6. MIMO technology is used in wireless systems to achieve
+               a) Improved encryption
+               b) Lower device size
+               c) Power control
+               d) Higher data rates (Correct)
+    7. The peak downlink (DL) data rate of a 4G LTE system is approximately of the
+          order
+               a) 100 Mbps (Correct)
+               b) 10 Gbps
+               c) 1 Mbps
+               d) 100 Kbps
+
+    8. Consider a random variable X. The function F_X(x) = Pr(X  x) is termed the
+               a) Probability density function (PDF)
+               b) Complementary cumulative distribution function (CCDF)
+               c) Cumulative distribution function (CDF) (Correct)
+               d) Moment generating function (MGF)
+
+    9. Consider a possibly complex vector x = [x, x, ..., x]. The standard l norm
+          square of this vector, denoted by x² = |x|² + |x|² + ... + |x|², can also be
+          written as
+          |---|---|---|---|---|-
+               a) xx
+               b) xx (Correct)
+               c) xx
+               d) xx
+
+    10.The digital symbol constellation (1+j, 1-j, -1+j, -1-j) is termed
+               a) Binary Phase Shift Keying (BPSK)
+               b) Amplitude Modulation (AM)
+               c) Frequency Shift Keying (FSK)
+               d) Quadrature Phase Shift Keying (QPSK) (Correct)
+
+Week 1
+
+    1. Which of the following is NOT a 3G or 3.5G wireless standard?
+               a) HSDPA
+               b) GSM (Correct)
+               c) HSUPA
+               d) WCDMA
+
+    2. The probability that the attenuation of the Rayleigh fading channel is worse than
+          80 dB is approximately
+               a) 10
+               b) 10¹²
+               c) 10 (Correct)
+               d) 10
+
+    3. The probability density function f_() of the phase  of a Rayleigh fading
+          channel coefficient with average gain unity is
+               a) 2a e^(-a²) for a > 0
+               b) e^(-a) for a > 0
+          c) (1/(2)) e^(-a²/2) for - < a < 
+          d) 1/(2), - <  <  (Correct)
+4. What is the data rate of HSDPA
+          a) 200 Kbps
+          b) 5-30 Mbps (Correct)
+          c) 384 Kbps
+          d) 100 Mbps
+5. The real and imaginary parts of the standard wireless channel coefficient
+     described in lectures are assumed to be distributed as
+          a) Rayleigh random variables
+          b) Uniform random variables
+          c) Exponential random variables
+          d) Gaussian random variables (Correct)
+6. The phenomenon in which the channel coefficient is constantly changing is
+     termed as
+          a) Variation
+          b) Modulation
+          c) Fading (Correct)
+          d) Signaling
+7. Which of the following is a 2G wireless standard?
+          a) HSDPA
+          b) HSUPA
+          c) WCDMA
+          d) GSM (Correct)
+8. What is the approximate data rate of 4G LTE?
+          a) 200 Kbps
+          b) 384 Kbps
+          c) 100 Mbps (Correct)
+          d) 384 Mbps
+9. The probability that the attenuation of the Rayleigh fading channel is worse than
+     100 dB is approximately
+          a) 10¹ (Correct)
+          b) 10
+          c) 10²
+          d) 10
+10.The acronym WCDMA stands for
+          a) Worldwide Code Development Mission Accomplished
+          b) Wideband Code Division Multiple Access (Correct)
+          c) Wireless Interoperability for Cellular Domain Mixed Access
+          d) Wireless-Fidelity CDMA
+Week 2
+
+    1. The diversity order d of the AWGN channel y(k) = x(k) + n(k) is
+               a)  (Correct)
+               b) 1
+               c) 0
+               d) 2
+
+    2. At SNR = 30 dB, deep fade occurs when the amplitude a of the Rayleigh fading
+          channel is lower than the threshold
+               a) 0.01
+               b) 0.001
+               c) 0.0178
+               d) 0.031622 (Correct)
+
+    3. What is the approximate SNR required to achieve BER = 10¹ for BPSK symbol
+          transmission over an AWGN channel?
+               a) 12.5 dB
+               b) 14.5 dB
+               c) 16.5 dB (Correct)
+               d) 18.5 dB
+
+    4. The SNR required to achieve BER = 5 × 10¹² over a Rayleigh fading wireless
+          channel of average gain unity is approximately
+               a) 80 dB
+               b) 90 dB
+               c) 100 dB
+               d) 110 dB (Correct)
+
+    5. For a given SNR = P / ², the BER of an AWGN channel can be well approximated
+          as
+               a) (1/2) e^(-SNR/2) (Correct)
+               b) Q(SNR)
+               c) (1/2) e^(-SNR²/2)
+               d) (1/2) e^(SNR²)
+
+    6. The diversity order d of the Rayleigh fading channel y(k) = hx(k) + n(k) is
+               a) 
+               b) 1 (Correct)
+               c) 0
+               d) 2
+
+    7. The BER of a single antenna Rayleigh fading wireless channel of average power
+          gain unity, i.e., E{|h|²} = 1 where h is the fading channel coefficient, at SNR = 70
+          dB is approximately
+               a) 0.000005
+               b) 0.001
+               c) 5 × 10 (Correct)
+               d) 0.0005
+    8. The Gaussian Q-function Q(v) is defined as
+               a) ^ (1/(2)) e^(-t²) dt
+               b) ^ (1/(2)) e^(-t²/2) dt
+               c) ^ (1/(2)) e^(-t²/2) dt (Correct)
+               d) ^ (1/(2)) e^(-t²) dt
+
+    9. The probability density function f_A(a) of the amplitude a of a Rayleigh fading
+          channel coefficient with average gain unity is
+               a) 2a e^(-a²) for a > 0 (Correct)
+               b) e^(-a) for a > 0
+               c) (1/(2)) e^(-a²/2) for - < a < 
+               d) 1/(2), - < a < 
+
+    10.The SNR required to achieve BER = 5 × 10 over a Rayleigh fading wireless
+          channel of average gain unity is approximately
+               a) 35 dB
+               b) 65 dB
+               c) 40 dB (Correct)
+               d) 55 dB
+
+Week 3
+
+    1. Consider an L-antenna wireless fading channel, where h is the fading coefficient
+          with channel vector h = [h, h, ..., h_L]. Let y denote the received symbol on
+          antenna i. Let  denote the phase of h. The output of the maximal ratio combiner
+          (MRC) is:
+               a) _{i=1}^{L} e^(j) y
+               b) _{i=1}^{L} e^(-j) y
+               c) _{i=1}^{L} (h / h) y* (Correct)
+               d) _{i=1}^{L} (h / h) y
+
+    2. If the BER of a communication system decreases as 1/SNR³ + 1/SNR, the
+          diversity order of the system is:
+               a) 5
+               b) 3 (Correct)
+               c) 4.5
+               d) 6
+
+    3. Consider a wireless system with L = 4 antennas and the channel coefficients
+          given as h = 2 + 2j, h = -2 - 2j, h = -2 + 2j, and h = 2 - 2j. Let the noise variance
+          ² = 2 and transmit power be P = -3 dB. The SNR at the output of the MRC is
+          approximately:
+               a) 9 dB (Correct)
+               b) 3 dB
+               c) 6 dB
+               d) 12 dB
+4. The approximate BER for high SNR in a system with L = 4 independently fading
+     receive antennas is:
+          a) 35 / (16 × SNR) (Correct)
+          b) 5 / (4 × SNR³)
+          c) 1 / (4 × SNR)
+          d) (1 / SNR) × e^(-SNR)
+
+5. What is the approximate BER in a wireless system with L = 2 receive antennas for
+     SNR = 30 dB?
+          a) 3.5 × 10²
+          b) 6 × 10¹²
+          c) 7.5 × 10 (Correct)
+          d) 1.5 × 10
+
+6. The approximate BER for high SNR in a system with L = 2 independently fading
+     receive antennas is:
+          a) 5 / (4 × SNR³)
+          b) 35 / (16 × SNR)
+          c) (1 / SNR²) × e^(-SNR²)
+          d) 3 / (4 × SNR²) (Correct)
+
+7. Consider an L-antenna wireless fading channel, where h is the fading coefficient
+     and y is the received symbol on antenna i. Let  denote the phase of h. The
+     output of the equal gain combiner is:
+          a) _{i=1}^{L} e^(j) y
+          b) _{i=1}^{L} e^(-j) y (Correct)
+          c) _{i=1}^{L} h* y
+          d) _{i=1}^{L} h y
+
+8. If the BER of a communication system decreases as 1/SNR + 1/SNR, the
+     diversity order of the system is:
+          a) 2
+          b) 4 (Correct)
+          c) 8
+          d) 12
+
+9. Consider a wireless system with carrier frequency f_c = 30 GHz. For
+     independent fading across antennas, what is the minimum antenna spacing
+     required?
+          a) 2.5 cm
+          b) 10 cm
+          c) 5 cm
+          d) 0.5 cm (Correct)
+
+10.At SNR = 100 dB, deep fade occurs when the amplitude a of the Rayleigh fading
+     channel is lower than the threshold:
+          a) 0.01
+          b) 0.001
+          c) 0.00001 (Correct)
+               d) 0.000001
+
+Week 4
+
+    1. For a frequency-selective wireless channel
+               a) Delay spread is smaller than coherence time
+               b) Coherence bandwidth is lower than signal bandwidth (Correct)
+               c) Coherence time is smaller than symbol time
+               d) Signal Bandwidth is lower than coherence bandwidth
+
+    2. For a flat-fading wireless channel
+               a) Delay spread is smaller than coherence time
+               b) Coherence bandwidth is lower than signal bandwidth
+               c) Coherence time is smaller than symbol time
+               d) Signal Bandwidth is lower than coherence bandwidth (Correct)
+
+    3. Consider a channel with coherence bandwidth 500 kHz. The delay spread of this
+          channel is approximately equal to
+               a) 10 s
+               b) 2 s (Correct)
+               c) 1.25 s
+               d) 5 s
+
+    4. Consider a wireless system with carrier frequency f_c = 5.0 GHz. For
+          independent fading across antennas, what is the minimum antenna spacing
+               a) 3 cm (Correct)
+               b) 9 cm
+               c) 15 cm
+               d) 1 cm
+
+    5. When symbol time is much larger than the delay spread, the resulting wireless
+          channel is
+               a) Frequency Selective Fading
+               b) Fast Fading
+               c) Rayleigh Fading
+               d) Flat Fading (Correct)
+
+    6. The approximate BER for a high SNR value 40 dB in a system with L = 3
+          independently fading receive antennas is
+               a) 1.25 × 10¹² (Correct)
+               b) 2.5 × 10
+               c) 5.75 × 10¹
+               d) 7.25 × 10
+
+    7. For a frequency-selective wireless channel
+               a) Doppler bandwidth is smaller than signal bandwidth
+               b) Symbol time is much larger than the delay spread
+               c) Symbol time is comparable to delay spread or smaller (Correct)
+               d) Doppler bandwidth is larger than signal bandwidth
+    8. Time selective fading occurs due to
+
+               a) Frequency selective wireless channel
+               b) Coherence Bandwidth
+               c) Doppler Shift (Correct)
+               d) Inter Symbol Interference
+    9. Consider a wireless system with L = 4 antennas and the channel coefficients
+          given as h = 2 + j, h = -1 - 2j, h = -2 + j and h = 1 - 2j. Let the noise variance ²
+          = 1/2 and transmit power be P = 3 dB. The SNR at the output of the MRC is
+          approximately
+               a) 13 dB
+               b) 16 dB
+               c) 19 dB (Correct)
+               d) 25 dB
+    10.What is the approximate SNR required to achieve BER = (3/16) × 10 in a wireless
+          system with L = 2 receive antennas and maximum ratio combining?
+               a) 30 dB
+               b) 56 dB
+               c) 60 dB
+               d) 43 dB (Correct)
+
+Week 5
+
+    1. CDMA technology is predominantly used in which generation of wireless
+          systems?
+               a) 1G
+               b) 4G
+               c) 2G
+               d) 3G (Correct)
+
+    2. Time selective fading in a wireless channel leads to
+               a) Time Varying Channel (Correct)
+               b) Frequency selective wireless channel
+               c) Doppler Shift
+               d) Inter Symbol Interference
+
+    3. Consider codes c = [1, -1, -1, 1], c = [-1, -1, 1, 1] and symbols -1, 2 for users 0 and
+          1, respectively. The net transmitted signal is given as:
+               a) [-3, -1, 1, 3]
+               b) [1, -3, 3, 1]
+               c) [3, -1, -3, 1]
+               d) [-3, -1, 3, 1] (Correct)
+
+    4. Which receiver is employed in CDMA systems to exploit multi-path diversity?
+               a) Zero-forcing receiver
+          b) LMMSE receiver
+          c) Rake receiver (Correct)
+          d) Thresholding receiver
+5. Auto-correlation of the PN sequence of length 255 for a non-zero shift is
+          a) 1/255
+          b) -1/255 (Correct)
+          c) 0
+          d) 2/255
+          Consider a mobile user moving with velocity 80 Kmph and at carrier
+
+               frequency 15 GHz and an angle of 30°. The coherence time of the channel
+               is
+          a) 0.8 ms
+          b) 1.25 ms
+          c) 0.045 ms
+          d) 0.26 ms (Correct)
+6. Consider codes c = [-1, 1, 1, -1], c = [1, 1, 1, 1] and symbols -5, 8 for users 0 and
+     1, respectively. The net transmitted signal is given as:
+          a) [-3, 1, 3, 1, 3, -3]
+          b) [13, 3, 3, 13] (Correct)
+          c) [13, -3, -3, 13]
+          d) [3, -1, 3, 1, 3, -3]
+7. Consider the linear feedback shift register (LFSR) circuit described with state
+     X_{i-1} X_{i-2} X_{i-3} X_{i-4} and X_i = X_{i-3}  X_{i-4}. Given that the
+     current state is 1100, the next state of the LFSR is:
+          a) 0110 (Correct)
+          b) 1110
+          c) 1010
+          d) 1100
+8. Consider a 2-user downlink CDMA scenario with desired user power P = 15 dB,
+     interfering user power P = 12 dB, desired user channel coefficient h = 1/(22) -
+     j/(22), noise power ² = 4, and spreading code length N = 8. The SINR of
+     desired user 0 is:
+          a) 12 dB
+          b) 3 dB
+          c) 6 dB
+          d) 9 dB (Correct)
+9. Consider a channel with coherence bandwidth 200 kHz. The delay spread of this
+     channel is approximately equal to
+          a) 10 s
+          b) 2.5 s
+          c) 1.25 s
+          d) 5 s (Correct)
+Week 6
+
+    1. Consider a MIMO system with receive vector y and channel matrix H. The
+          estimate x of the transmit vector obtained using the zero-forcing (ZF) receiver is
+          given as
+               a) H(HH)¹y
+               b) (HH)¹Hy
+               c) (HH)¹Hy (Correct)
+               d) (HH)¹Hy
+
+    2. The special case of a MIMO system with a single transmit antenna and multiple
+          receive antennas is termed as
+               a) MIMO - Multiple Input Multiple-Output
+               b) MISO - Multiple Input Single Output
+               c) SIMO - Single Input Multiple Output (Correct)
+               d) SISO - Single Input Single Output
+
+    3. If the total number of runs in a PN sequence is 512, the number of runs of length
+          4 is
+               a) 64
+               b) 128
+               c) 32 (Correct)
+               d) 256
+
+    4. The size of the noise vector at the receiver of a 6×2 MIMO system is
+               a) vector of size 6 (Correct)
+               b) scalar quantity
+               c) 6×2 matrix
+               d) vector of size 2
+
+    5. In a 3×2 MIMO system with IID noise elements and dB noise variance ² = 3 dB,
+          the noise covariance matrix is given as
+               a) (1/2) I_{2×2}
+               b) 2 I_{3×3} (Correct)
+               c) (1/2) I_{3×3}
+               d) (1/2) I_{4×4}
+
+    6. Consider the MIMO channel matrix H, with its singular value decomposition
+          (SVD) given as H = UV. At the transmitter, the pre-processing or precoding
+          matrix that can be used is
+               a) U
+               b) V (Correct)
+               c) U
+               d) 
+
+    7. The size of the receive vector in a 6×4 MIMO system is
+               a) scalar quantity
+               b) vector of size 6 (Correct)
+               c) vector of size 4
+               d) 6×4 matrix
+    8. The special case of a MIMO system with a single receive antenna and multiple
+
+          transmit antennas is termed as
+               a) MIMO - Multiple Input Multiple-Output
+               b) SIMO - Single Input Multiple Output
+               c) MISO - Multiple Input Single Output (Correct)
+               d) SISO - Single Input Single Output
+
+    9. Consider the MIMO channel matrix below:
+
+     H = [ [ 4, -1 ], [ -1, 2 ], [ 3, 2 ] ]
+
+     The corresponding zero-forcing receiver matrix is:
+
+               a) [ [ 4/26, -1/26, 3/26 ], [ -1/9, 2/9, 2/9 ] ] (Correct)
+               b) [ [ 4/9, -1/9, 3/9 ], [ -1/26, 2/26, 2/26 ] ]
+               c) [ [ 4/26, -1/9 ], [ -1/26, 2/9 ], [ 3/26, 2/9 ] ]
+               d) (1/26) [ [ 4, -1, 3 ], [ -1, 2, 2 ] ]
+    10.The pseudo-inverse of the channel matrix H is
+               a) (HH)¹H (Correct)
+               b) H(HH)¹
+               c) (HH)¹H
+               d) (HH)¹H
+
+Week 7
+
+    1. Alamouti code is
+               a) Convolutional Code
+               b) Turbo Code
+               c) Space-Time Trellis Code
+               d) Orthogonal Space-Time Block Code (Correct)
+
+    2. Consider a 4×3 MIMO channel with zero-forcing receiver. What is the BER for
+          BPSK modulation transmission given SNR = 20 dB?
+               a) 5 × 10
+               b) 1.25 × 10
+               c) 7.5 × 10 (Correct)
+               d) 12.5 × 10¹²
+
+    3. Consider a 1×2 Alamouti coded MISO system with channel h = [h, h]. The
+          output BER for each BPSK symbol, for a given SNR, is
+               a) 3 / SNR² (Correct)
+               b) 3 / (4 × SNR²)
+               c) 1 / (2 × SNR)
+               d) 5 / (4 × SNR³)
+4. The singular value decomposition (SVD) exists for
+          a) Only Square matrices
+          b) Only Full rank matrices
+          c) Any matrix (Correct)
+          d) Only Non-singular matrices
+
+5. Consider the MIMO channel matrix H, with its singular value decomposition
+     (SVD) given as H = UV. The matrix V is a
+          a) Unitary matrix (Correct)
+          b) Diagonal Matrix
+          c) Positive semi-definite matrix
+          d) Hermitian symmetric matrix
+
+6. Consider a 1×2 MISO system with channel h = [h, h], total power P and noise
+     variance ². The output SNR for each symbol after combining in an Alamouti
+     coded system is
+          a) (h² P) / ²
+          b) (2 × h² P) / ²
+          c) (h² P) / (4²)
+          d) (1/2) × (h² P) / ² (Correct)
+
+7. Consider a 1×2 MISO system with channel h = [h, h], total power P and noise
+     variance ². The output SNR for each symbol after combining in a transmit
+     beamforming system is
+          a) (h² P) / ² (Correct)
+          b) (2 × h² P) / ²
+          c) (h² P) / (4²)
+          d) (1/2) × (h² P) / ²
+
+8. Consider total transmit power P = 15 dB = 32, noise power ² = -3 dB = 1/2 in a
+     2×2 MIMO channel with singular values 1/4, 1/(42). The optimal power values
+     for the strongest and weakest singular modes, respectively, are
+          a) 24, 8
+          b) 32, 0
+          c) 18, 14
+          d) 20, 12 (Correct)
+
+9. Consider symbols x = 2 - 2j and x = -2 + 2j for an Alamouti coded 1×2 wireless
+     system. The symbol vector transmitted during the second time instant in this
+     system is given as
+          a) [ 2 - 2j ; 2 + 2j ]
+          b) [ 2 + 2j ; 2 + 2j ] (Correct)
+          c) [ 2 + 2j ; 2 - 2j ]
+          d) [ 2 - 2j ; 2 - 2j ]
+
+10.Consider SNR = 40 dB in a 1×2 MISO system. The BER with transmit beamforming
+     is approximately
+          a) 2.5 × 10¹
+          b) 7.5 × 10 (Correct)
+               c) 5.0 × 10
+               d) 1.25 × 10
+
+Week 8
+
+    1. Orthogonal Frequency Division Multiplexing (OFDM) in a wireless system aims to
+          overcome
+               a) Time Varying Channel
+               b) Multi-path propagation
+               c) Inter-symbol Interference (Correct)
+               d) Multi-user Interference
+
+    2. Which operation is employed in the transmitter of an OFDM wireless system?
+               a) Fast Fourier Transform (FFT)
+               b) Inverse Fast Fourier Transform (IFFT) (Correct)
+               c) Fourier Transform
+               d) Laplace Transform
+
+    3. Consider a cyclic prefix (CP) OFDM system. The frequency selective channel has
+          channel taps h(0), h(1), h(2), h(3). Let the number of subcarriers be equal to N
+          and the cyclic prefix be of length 5. The output symbol y(1) corresponding to the
+          output at time instant 1, for a noiseless scenario, is given as
+               a) h(0)x(2) + h(1)x(1) + h(2)x(0)
+               b) h(0)x(0) + h(1)x(1) + h(2)x(2) + h(3)x(3)
+               c) h(0)x(1) + h(1)x(0)
+               d) h(0)x(1) + h(1)x(0) + h(2)x(N-1) + h(3)x(N-2) (Correct)
+
+    4. Consider a bandwidth B = 20 MHz and number of subcarriers N = 1024 in an
+          OFDM system with 128 samples in the cyclic prefix. The OFDM symbol time with
+          cyclic prefix is approximately given as
+               a) 16.8 s
+               b) 90.2 s
+               c) 156.6 s
+               d) 57.6 s (Correct)
+
+    5. Consider a cyclic prefix (CP) OFDM system. The frequency selective channel has
+          channel taps h(0), h(1), h(2), h(3). Let the number of subcarriers be equal to N
+          and the cyclic prefix be of length 5. The output symbol y(0) corresponding to the
+          output at time instant 0, for a noiseless scenario, is given as
+               a) h(0)x(2) + h(1)x(1) + h(2)x(0)
+               b) h(0)x(0) + h(1)x(1) + h(2)x(2) + h(3)x(3)
+               c) h(0)x(0) + h(1)x(N-1) + h(2)x(N-2) + h(3)x(N-3) (Correct)
+               d) h(0)x(1) + h(1)x(0) + h(2)x(N-1) + h(3)x(N-2)
+
+    6. Which operation is employed in the receiver of an OFDM wireless system?
+               a) Fast Fourier Transform (FFT) (Correct)
+               b) Fourier Transform
+          c) Inverse Fast Fourier Transform (IFFT)
+          d) Laplace Transform
+7. Consider an OFDM system with channel taps h(0) = 2 - 2j, h(1) = 2 + 2j in a
+     system with N = 4 subcarriers. The coefficient H(3) for subcarrier k = 3 is given
+     as
+          a) -4 + 4j
+          b) -4 - 4j
+          c) 0 (Correct)
+          d) 4 - 4j
+8. Consider an OFDM system with noise power ² = -3 dB, number of channel taps
+     L = 4, number of subcarriers N = 256, transmit power P = 12 dB per subcarrier. If
+     each channel tap is IID Rayleigh with average power 8, i.e. E{|h(i)|²} = 8, what will
+     be the approximate average output SNR at the receiver for each subcarrier?
+          a) 18 dB
+          b) 15 dB
+          c) 6 dB (Correct)
+          d) 9 dB
+9. Consider a bandwidth B = 40 MHz and number of subcarriers N = 256 in an
+     OFDM system with 32 samples in the cyclic prefix. The OFDM symbol time with
+     cyclic prefix is approximately given as
+          a) 56.6 s
+          b) 7.2 s (Correct)
+          c) 14.4 s
+          d) 24.8 s
+10.Consider an OFDM system with channel taps h(0) = 1 + 2j, h(1) = -2 + j in a system
+     with N = 4 subcarriers. The coefficient H(3) for subcarrier k = 3 is given as
+          a) -4 - 4j
+          b) 4 + 4j
+          c) -4 + 4j
+          d) 0 (Correct)
+

@@ -1,0 +1,1144 @@
+CDMA · MIMO · OFDM
+
+  Wireless Communication Systems
+
+          Easy notes: from BASIC to ADVANCED
+
+             (based on Weeks 1 - 8 of the lecture notes)
+
+Part 1           What is inside
+Part 2
+Part 3  Wireless basics, multipath, fading, Rayleigh
+Part 4  Bit Error Rate (BER), deep fade, diversity, MRC
+Part 5  Wireless channel: delay spread, ISI, Doppler
+Part 6  CDMA: codes, spreading, multiuser, Rake
+Last    MIMO: ZF, beamforming, Alamouti, SVD, capacity
+        OFDM: subcarriers, IFFT/FFT, cyclic prefix
+        One-page formula sheet for revision
+
+Tip: red = key words, blue = headings, green = examples, orange box = formula
+
+                                                                               - 1 -
+Part 1: Wireless Basics
+
+how wireless grew, and why the air is a difficult channel
+
+1.1 Generations of wireless (G = generation)
+
+Every new generation gave higher data rate and better reliability. Know this table, it is
+asked a lot.
+
+  2G (1990s): GSM, CDMA about 10 kbps. 2.5G: GPRS ~50 kbps, EDGE ~200 kbps.
+  3G (2000s): WCDMA/UMTS and CDMA2000 about 384 kbps.
+  3.5G: HSDPA/HSUPA and 1xEVDO give 5 - 30 Mbps.
+  4G (2010s): LTE 100 - 200 Mbps and WiMAX ~100 Mbps.
+
+Full forms (easy to forget!)
+
+ · GSM = Global System for Mobile
+ · CDMA = Code Division Multiple Access
+ · GPRS = General Packet Radio Service, EDGE = Enhanced Data for GSM Evolution
+ · WCDMA = Wideband CDMA, UMTS = Universal Mobile Telecommunication Standard
+ · HSDPA = High Speed Downlink Packet Access, EVDO = Evolution Data Optimized
+ · LTE = Long Term Evolution, WiMAX = Worldwide Interoperability for Microwave
+
+      Access
+ · MIMO = Multiple Input Multiple Output, OFDM = Orthogonal Frequency Division
+
+      Multiplexing
+Uses: 2G = voice + basic data. 3G = voice, fast data, video calls. 4G = online gaming,
+HDTV.
+
+  Remember!
+  To get higher speed AND reliability, 3G/4G use three big ideas: CDMA, MIMO and
+  OFDM. This whole notebook is about them.
+
+1.2 The big problem: MULTIPATH
+
+A radio signal does not travel on only one straight line. It also bounces off buildings and
+trees, so many copies reach the mobile at slightly different times.
+
+                                                                                                                               - 2 -
+        LOS (direct path)            NLOS (reflected paths)
+
+                           building
+
+Base station  one transmitted signal, many paths to the mobile   Mobile
+
+ LOS = Line Of Sight (direct path). NLOS = Non Line Of Sight (scattered / reflected
+
+path).
+
+ The copies add up at the receiver. If they add in phase: constructive interference
+
+(signal gets stronger).
+
+ If they cancel: destructive interference (signal gets weaker). This is called
+
+fading.
+
+1.3 Mathematical model of the channel
+
+Take the i-th path. It has a delay i and an attenuation ai. So that path acts like an
+impulse ai(t - i).
+Add all L paths (total response = sum of individual responses):
+
+              h(t) =  ai (t - i), i = 0 to L-1 channel impulse response
+
+Input x(t) goes in, output is y(t) = x(t) * h(t) (convolution).
+
+Transmitted and received signal
+
+The real signal sent is the passband signal: sp(t) = Re{ s(t) ej2 fc t }, where s(t) is the
+complex baseband signal and fc is the carrier frequency.
+Typical carriers: GSM 900 MHz, 3G about 2.1 GHz, 4G about 2.5 GHz.
+After the channel, each path gets a phase factor, and the received complex baseband
+signal is
+
+                           y(t) =  ai s(t - i) e-j2 fc i
+
+                                                                                       - 3 -
+Narrowband assumption
+
+If the signal frequency fm is much smaller than fc, then s(t - i)  s(t). Example: GSM
+fm  200 kHz but fc  900 MHz, so it holds. Then every path sees the same s(t):
+
+ y(t) = h · s(t)   h = fading channel coefficient
+h =  ai e-j2 fc i
+
+Meaning: the whole multipath channel becomes just ONE complex number h. It depends on
+the attenuations ai and delays i.
+
+ Example: two paths, a0 = a1 = 1, 0 = 0
+  Case 1: 1 = 1/(2fc). h = 1 + e-j = 1 + (-1) = 0. Destructive: y(t) = 0, signal
+  vanishes!
+  Case 2: 1 = 1/fc. h = 1 + e-j2 = 1 + 1 = 2. Constructive: y(t) = 2s(t), signal
+  doubles.
+
+A tiny change in delay (a fraction of a wavelength) flips the result. That is why the
+received power keeps going up and down:
+
+      received power
+
+                                                                                                         time
+                                                                  DEEP FADE
+                      fading: power varies with time; a sudden big dip is a DEEP FADE
+
+  Key idea
+  Fading (received power varying) is a key feature of wireless. So we need a
+  statistical model for h.
+
+1.4 Rayleigh fading channel
+
+Write h = x + jy with x =  aicos(2fci) and y = - aisin(2fci).
+  Attenuations and delays are random, and x, y are sums of a large number of
+      random terms.
+  By the central-limit idea, x and y are Gaussian: x, y ~ N(0, ½) (zero mean, variance
+      ½), and independent.
+  So fX(x) = (1/) e-x2, and the joint density fX,Y(x,y) = (1/) e-(x2+y2).
+
+                                                                                                                               - 4 -
+Now go to polar form: h = a ej, with amplitude a = (x²+y²) and phase  = tan-1(y/x).
+Using x = a cos , y = a sin  and the Jacobian |J| = a:
+
+                              fA,(a, ) = (a/) e-a2
+
+Integrate out the other variable:                          independent: fA, = fA·f
+
+                  fA(a) = 2a e-a2, a  0  Rayleigh density
+               f() = 1/(2), - <     uniform phase
+
+ fA(a) fA(a) = 2a e-a2
+
+a  0: deep fade
+
+                                                                                                   a
+                                 Rayleigh pdf. Small a (near 0) = deep fade
+
+So h is called a Rayleigh fading channel coefficient. The mean power is E{|h|²} = 1.
+
+ Example: probability that attenuation is worse than 20 dB
+  Channel gain = a². Worse than 20 dB means 10 log(a²) < -20, so a² < 0.01, i.e. a <
+  0.1.
+  P(a < 0.1) =  2a e-a² da from 0 to 0.1 = 1 - e-0.01  0.01 (1 percent of the time).
+
+                                                           - 5 -
+Part 2: BER, Deep Fade & Diversity
+
+why wireless is bad, and how multiple antennas fix it
+
+2.1 Bit Error Rate (BER) - the scoreboard
+
+Bits are sent from transmitter to receiver. Some bits get flipped by noise. BER tells how
+often.
+
+BER = (number of bits in error) / (total bits sent) e.g. 100/10000 = 1%
+
+  BER is written as a probability Pe. It lies between 0 and 0.5 (0.5 = pure guessing, the
+      worst).
+
+  Smaller BER = better system.
+
+BPSK and the threshold detector
+
+BPSK (Binary Phase Shift Keying) maps bit 0  +P and bit 1  -P, where P is the
+average power. The receiver uses a threshold at 0: received symbol  0  decide bit 0,
+received < 0  decide bit 1.
+
+AWGN channel (wireline)
+
+Model: y = x + n, where n is AWGN = Additive White Gaussian Noise, n ~ N(0, ²). ² is the
+noise power.
+Suppose x = -P was sent (bit 1). An error happens when y  0, i.e. n  P. So
+
+Pe = P(n  P) = Q((P/²)) = Q(SNR)    BPSK over AWGN
+Q(v) =  (1/2) e-t²/2 dt from v to 
+
+SNR = P/² = Signal to Noise power Ratio. Easy approximation (very useful in exams):
+
+                       Q(x)  ½ e-x²/2  BER  ½ e-SNR/2
+
+Example: SNR = 10 dB, BPSK over AWGN
+ 10 log SNR = 10  SNR = 10. Exact: Q(10) = 7.82 × 10-4. Approx: ½ e-5 = 3.91 ×
+ 10-4.
+
+                                    - 6 -
+Example: SNR needed for BER = 10-6 in AWGN
+ ½ e-SNR/2 = 10-6  SNR = -2 ln(2×10-6) = 26.24  10 log(26.24) = 14.19 dB.
+
+2.2 BER in a wireless (fading) channel
+
+Now the channel also multiplies the symbol by the fading coefficient h:
+
+                                     y = h x + n h = a ej
+
+Received power = |h|²P = a²P. So the fading SNR is a² times the usual SNR: SNRF = a² SNR.
+Hence for a given a, BER = Q((a² SNR)). But a is random (Rayleigh), so we average
+over its density:
+
+                  BER =  Q((a² SNR)) · 2a e-a² da (0 to )
+
+After the integration (derivation in the lecture uses a substitution and a Gaussian
+integral) we get a neat result:
+
+                       BER = ½ ( 1 - ( SNR / (2 + SNR) ) )  BPSK, Rayleigh fading
+
+At high SNR use (1+x)-1/2  1 - x/2 to simplify:
+
+BER  1 / (2 · SNR) decays only like 1/SNR!
+
+Example: BER at SNR = 20 dB
+ SNR = 100. BER = ½(1 - (100/102)) = 4.92 × 10-3 (compare AWGN at 20 dB:
+
+ almost zero!).
+
+Example: SNR needed for BER = 10-6 in fading
+ 1/(2 SNR) = 10-6  SNR = 0.5 × 106  10 log = 57 dB. (AWGN needed 14.19 dB)
+
+ Extra SNR needed = 57 - 14 = 43 dB. Huge! The fading channel is very expensive.
+
+Remember!
+AWGN: BER falls exponentially with SNR (½e-SNR/2). Fading: BER falls only like
+1/SNR. That is why we must fight fading.
+
+                                                                                     - 7 -
+2.3 Why? Deep fade analysis
+
+A system is in deep fade when the received signal power drops below the noise power:
+
+                            a² P < ²  a < 1/SNR condition for deep fade
+
+Probability of deep fade (integrate the Rayleigh density up to 1/SNR):
+
+             PDF = 1 - e-1/SNR  1/SNR (high SNR, since e-x  1 - x)
+
+  Conclusion
+  BER  1/(2·SNR)  PDF. So the poor performance of wireless comes from deep
+  fade events.
+
+2.4 The cure: DIVERSITY
+
+If there is only one link between TX and RX and it goes into deep fade, communication
+is disrupted - there is no alternative. With multiple independent links, the chance
+
+that all of them fade together is small.
+
+    many links: if some are in deep fade, others still work!
+
+TX                                                            RX
+
+                                        diversity = alternative paths
+
+Practical way: use multiple receive antennas (receive / antenna / spatial diversity). Each
+TX-RX antenna pair is one link.
+
+2.5 Combining the antennas: MRC
+
+One TX antenna, L receive antennas. Link i has coefficient hi, noise ni (zero mean, power
+², uncorrelated): yi = hi x + ni. In vector form:
+
+                                     y = h x + n y, h, n are L×1 vectors
+
+Combine with weights w:  = wH y = wHh x + wHn (signal part + noise part).
+
+                            SNR = |wHh|² P / ( ² ||w||² )
+
+Dot product: |w·h|² = ||w||² ||h||² cos². So SNR = P||h||² cos² / ². It is largest when cos² =
+1, i.e.  = 0: w must point along h.
+
+                                                                                                                               - 8 -
+                 w = h / ||h|| (Maximal Ratio Combiner, MRC)
+                   SNRMRC = ||h||² P / ² = P(|h1|² + ... + |hL|²)/²
+
+ Example: 2 antennas, h1 = 1/2 + j/2, h2 = 1/2 - j/2
+  ||h|| = (½+½+½+½) = 2. w = h/2. wHh = 2  |wHh|² = 2, ||w||² = 1.
+  SNR = 2P/² (with ² = ½ this is 4P). Just ||h||² P/².
+
+  In words
+  MRC = "weight each antenna by its own channel strength". Strong link gets more
+  weight, a faded link almost ignored.
+
+2.6 BER with L antennas
+
+After MRC, SNRm = g · SNR where g = ||h||² = |h1|² + ... + |hL|². If hi are iid Rayleigh with E|hi|²
+= 1, g is chi-squared with 2L degrees of freedom with density fG(g) = gL-1 e-g /
+(L-1)!.
+Averaging Q((g SNR)) over g gives (with  = (SNR/(2+SNR))):
+
+           BER = ((1-)/2)L ·  C(L+l-1, l) ((1+)/2)l, l = 0 ... L-1
+
+nCk = n!/(k!(n-k)!). For L = 2: BER = ((1-)/2)² (2+).
+ Example: L = 2, SNR = 20 dB
+
+  SNR = 100,  = (100/102) = 0.9901. BER = 7.2564 × 10-5.
+
+High-SNR approximation: (1-)/2  1/(2SNR) and (1+)/2  1, so
+
+                         BER  C(2L-1, L) · ( 1/(2·SNR) )L BER  1/SNR^L
+
+  L = 1: BER = 1/(2SNR)  1/SNR.
+  L = 2: BER = C(3,2)/(4 SNR²) = (3/4)(1/SNR²). Check at 100: 7.5×10-5, close to
+
+      exact 7.2564×10-5.
+  L = 3: BER = C(5,3)/(8 SNR³) = (5/4)(1/SNR³).
+ Example: SNR needed for BER = 10-6 with L = 2
+  (3/4)/SNR² = 10-6  SNR = (0.75 × 106) = 866.03  29.37 dB.
+  With L = 1 we needed 57 dB, so 2 antennas save 57 - 29.37 = 27.63 dB of transmit
+  power!
+
+                                                                                                                               - 9 -
+    BER
+1
+
+10-2
+
+10-4
+
+         AWGN (wireline)
+
+10-6 Rayleigh, 1 antenna
+        2 antennas
+
+10-8     4 antennas
+
+      0                   10  20                             30  SNR (dB4)0
+
+         BER vs SNR: more antennas = steeper fall (curves drawn from the formulas)
+
+Diversity is used in 3G (WCDMA, HSDPA) and 4G (LTE, WiMAX).
+
+2.7 Why BER  1/SNR^L ? (deep fade with L antennas)
+
+Deep fade now means g < 1/SNR. With fG(g) = gL-1e-g/(L-1)!, at high SNR e-g  1:
+
+         PDF =  gL-1/(L-1)! dg (0 to 1/SNR) = (1/L!) · (1/SNRL)
+
+Another easy way to see it: each link is in deep fade with probability 1/SNR. The system is
+in deep fade only if all L links fade together. Links are independent, so multiply:
+
+         P(E1  E2  ...  EL) = (1/SNR)·(1/SNR)·...·(1/SNR) = 1/SNRL
+
+Remember!
+More antennas  deep fade much less likely  BER falls much faster. This is
+spatial diversity.
+
+2.8 How far apart must the antennas be?
+
+The key assumption is that h1 ... hL fade independently. That needs enough spacing d:
+
+                   min d = /2,  = c / fc, c = 3×108 m/s
+
+ Example: GSM, fc = 900 MHz
+   = 3×108/(900×106) = 33.33 cm. d = 16.66 cm = 6.55 in  fine on a base
+  station/router, not possible on a phone.
+
+                                                                                    - 10 -
+ Example: 3G/4G, fc = 2.3 GHz
+   = 13.04 cm. d = 6.5 cm = 2.56 in  possible on a phone. So higher carrier
+  frequency allows multiple antennas on handsets.
+
+2.9 Diversity order
+
+A single number that tells how fast BER falls with SNR:
+
+                 d = - lim log Pe(SNR) / log SNR (SNR  )
+
+  L = 1 antenna: Pe  1/(2SNR)  d = lim (1 + log2/log SNR) = 1.
+  L antennas: Pe = C(2L-1,L) (1/2L) SNR-L  d = L.
+  AWGN / wireline: Pe  ½ e-SNR/2  d =  (use L'Hospital's rule). An AWGN channel
+
+      behaves like infinitely many independently faded links.
+  Remember
+  Diversity order = number of independent fading links = slope of the BER curve on
+  a log-log plot.
+
+                                                                                                                              - 11 -
+Part 3: The Wireless Channel
+
+delay spread, ISI, coherence bandwidth, Doppler, coherence time
+
+3.1 Power profile and delay spread
+
+Same multipath model: h(t) =  ai(t - i). The gain of path i is gi = |ai|² (its power). The
+power profile shows gain at each delay:
+
+                     (t) =  |ai|² (t - i) =  gi (t - i)
+
+                                      max delay spread = 5 µs
+                                                                  0 dB
+
+        -10 dB                                        -10 dB
+
+-20 dB
+
+0 µs    1 µs                         3 µs             5 µs
+
+                  example power profile: L = 4 paths
+
+All delays are spread over an interval of time, called the delay spread. Two ways to
+measure it:
+
+Max delay spread
+
+                  max = L-1 - 0 last path minus first path
+
+Example: 0 = 0, 3 = 5 µs  max delay spread = 5 µs. Problem: tiny spurious paths
+near the noise floor would make this number big for no reason. So we also use RMS.
+
+RMS delay spread (Root Mean Square)
+
+Step 1: fraction of power in path i: bi = gi/gj. Step 2: average delay = weighted by
+power:
+
+                   =  gi i /  gi
+
+Step 3: spread around that average:
+
+                   = (  gi (i - )² /  gi )
+
+                                                                                      - 12 -
+ Example: L = 4:  = 0, 1, 3, 5 µs; g = 0.01, 0.1, 1, 0.1 (-20, -10, 0, -10 dB)
+  g = 0.01 + 0.1 + 1 + 0.1 = 1.21.
+   = (0.01·0 + 0.1·1 + 1·3 + 0.1·5)/1.21 = 2.9752 µs.
+   = ( [0.01(0-2.9752)² + 0.1(1-2.9752)² + 1(3-2.9752)² + 0.1(5-2.9752)²]/1.21 )
+  = 0.8573 µs.
+  RMS spread (0.86 µs) is much smaller than max spread (5 µs): the strong paths
+  decide.
+
+3.2 Inter Symbol Interference (ISI)
+
+Data is sent as symbols, each lasting a symbol time T. A delayed copy of a symbol can
+land on top of the next symbol.
+
+                                                                                        symbols sent
+
+                                                                                             delayed copy
+       T = symbol time. If delay > T, the copy lands on the NEXT symbol -> ISI!
+       Fix: symbol time T must be bigger than delay spread.
+
+                                     delayed copy overlaps next symbol
+
+  If  > T  different symbols interfere  ISI. ISI distorts the signal, it is
+      undesirable.
+
+  To avoid ISI we need T >  (symbol time longer than delay spread).
+Typical delay spread: cell radius is about 1 km, so path lengths differ by d  km.
+Delay = d/c  1 km / (3×108) = 3.33 µs. In practice outdoor delay spread  1 - 3 µs,
+typically 2 µs.
+
+  If T < 2 µs  ISI.
+  If T > 2 µs  no ISI.
+  Link to OFDM
+  High data rate means short symbols (T = 1/bandwidth). Short T plus fixed delay
+  spread = ISI. This is the main problem OFDM solves later.
+
+                                                                                                                              - 13 -
+3.3 Coherence bandwidth
+
+In time: y(t) = x(t) * h(t) (convolution). In frequency: Y(f) = X(f) H(f). H(f) is the
+Fourier transform of h(t):
+
+H(f) =  ai e-j2 f i
+
+Each path's phase changes a lot (by ) when f goes from 0 to 1/(2i). So the channel
+response stays "flat" only over a bandwidth of about 1/i. In general:
+
+                                       Bc = 1/ coherence bandwidth
+
+Example: _ = 2 µs
+ Bc = 1/(2 µs) = 500 kHz (typical coherence bandwidth).
+
+Bs < Bc : FLAT fading (no distortion)  Bs > Bc : FREQUENCY-SELECTIVE (distortion)
+
+            blue = channel H(f), red = signal X(f)
+
+                        signal bandwidth Bs compared with coherence bandwidth Bc
+
+  Bs < Bc : flat fading, no distortion, no ISI ( < T).
+  Bs > Bc : frequency-selective fading, distortion, ISI ( > T).
+They are the same statement: Bs = 1/T and Bc = 1/, so Bs > Bc   > T.
+
+3.4 Doppler effect (mobile is moving)
+
+Doppler effect = change in frequency of the received signal because the transmitter and
+receiver move relative to each other.
+
+                                       angle  between motion and base station
+
+                                                         velocity v
+
+                                                                     fd = (v cos  / c) fc
+
+mobile moving at angle  to the base station
+
+Fd = (v cos  / c) · fc                                   Fr = received frequency
+     Fr = fc + Fd
+
+                                                                                    - 14 -
+  0    /2  cos   0  Fr  fc: mobile moves towards the base station.
+  /2 <     cos  < 0  Fr < fc: mobile moves away from the base station.
+ Example: fc = 1.85 GHz, v = 60 mph,  = 30°
+  v = 60 × 1.6 km/h = 60 × 1.6 × 1000/3600 = 26.8 m/s.
+  Fd = (26.8 × cos30° / 3×108) × 1.85×109 = 143 Hz. Received frequency = 1.85×109 +
+  143 Hz.
+
+3.5 Time-varying channel and coherence time
+
+Moving  the distance to the base station keeps changing  delay changes: i(t) = i -
+v cos  · t / c. Put in h:
+
+                             h =  ai e-j2 fc i · ej2 Fd t
+
+The factor ej2Fdt depends on t, so h changes with time. Such a channel is time-selective
+(mobility  Doppler  time-varying channel).
+Phase of ej2Fdt is 0 at t = 0 and /2 at t = 1/(4Fd). By then the channel has changed a
+lot:
+
+                                    Tc = 1/(4 Fd) coherence time
+
+Channel is approximately constant for Tc.
+ Example: Fd = 143 Hz
+
+  Tc = 1/(4 × 143) = 1.7 ms. The channel changes after about 1.7 ms.
+  Compare
+  Two "coherence" ideas: coherence BANDWIDTH Bc = 1/ (frequency
+  flatness, from multipath). coherence TIME Tc = 1/(4Fd) (time constancy, from
+  mobility).
+
+                                                                                                                              - 15 -
+Part 4: CDMA
+
+Code Division Multiple Access - many users, one channel, different codes
+
+4.1 What is CDMA?
+
+CDMA is a multiple access technology: many users share the same radio channel
+(common air interface) at the same time. It is used in 3G: WCDMA, HSDPA/HSUPA,
+CDMA2000, 1xEVDO.
+How do we separate the users? Three ways:
+
+  FDMA (Frequency Division): each user gets a different frequency band. Used in 1G.
+  TDMA (Time Division): each user gets a different time slot. Used in GSM.
+  CDMA (Code Division): each user gets a different code. Everybody transmits
+
+      together.
+
+4.2 A tiny example with 2 users
+
+User 0 has symbol a0 and code C0 = [1, 1, 1, 1]. User 1 has symbol a1 and code C1 = [1, -1,
+-1, 1].
+Step 1: multiply each symbol by its code.
+
+                              a0 × C0 = [a0, a0, a0, a0]
+                             a1 × C1 = [a1, -a1, -a1, a1]
+
+Step 2: add them and transmit the sum on the common channel:
+
+                        sum = [a0+a1, a0-a1, a0-a1, a0+a1]
+
+Step 3: each user correlates with its own code (multiply element by element, then add).
+User 0 uses C0:
+
+                    (a0+a1) + (a0-a1) + (a0-a1) + (a0+a1) = 4a0
+
+User 1 uses C1: (a0+a1) - (a0-a1) - (a0-a1) + (a0+a1) = 4a1. Each user recovers its own
+symbol and the other user cancels out!
+
+  Each element of the coded sequence is a chip. Here N = 4 chips per symbol.
+  The two codes are orthogonal (their dot product is zero), that is why they do not
+
+      disturb each other.
+
+                                                                                                                              - 16 -
+4.3 Spreading: bandwidth grows by N
+
+ Example: symbol rate 1 kbps, N = 4
+  Symbol time Ts = 1/1000 = 1 ms, bandwidth = 1/Ts = 1 kHz.
+  Chip time Tc = Ts/N = 0.25 ms  CDMA bandwidth = 1/Tc = 4 kHz.
+
+                                         original signal, BW = 1 kHz
+
+                                                   spread by code, BW = 4 kHz
+
+                                                                               frequency
+
+             the signal spectrum is spread by factor N
+
+ So CDMA is also a spread spectrum system. Codes are called spreading codes.
+
+ Code length N = spreading factor (also called processing gain).
+
+4.4 Where do the codes come from? PN sequences & LFSR
+
+The code is a random-looking sequence of +1 and -1 called a PN sequence (Pseudo
+Noise). It is made by a LFSR = Linear Feedback Shift Register.
+
+D            D     D                               D                  output
+
+xi-1         xi-2  xi-3                            xi-4
+
+                                                              xi = xi-3  xi-4
+
+                                 +
+
+             LFSR with 4 delay registers: xi = xi-3 XOR xi-4
+
+XOR (): 00 = 0, 01 = 1, 10 = 1, 11 = 0. Start with all ones. The 4 registers can
+
+hold 2 = 16 states, but all-zero is useless, so the LFSR goes through 2 - 1 = 15 states
+and then repeats. This is a maximal length LFSR (2D - 1 states, D = number of delay
+
+registers).
+
+Output (xi-4) gives the PN sequence of length 15:
+
+                   1 1 1 1 0 0 0 1 0 0 1 1 0 1 0
+
+Convert to chips for CDMA: 1  -1 and 0  +1:
+
+             -1 -1 -1 -1 +1 +1 +1 -1 +1 +1 -1 -1 +1 -1 +1
+
+                                                                                 - 17 -
+Properties of a PN sequence
+
+  1. Balance: number of (-1)s is one more than number of (+1)s. Here 8 of -1 and 7
+      of +1.
+
+  2. Run length: a run = string of equal values. Out of all runs, 1/2 have length n.
+      Here 8 runs: 4 of length 1 (= ½·8), 2 of length 2 (= ¼·8), and so on.
+
+  3. Autocorrelation: (1/N)  c(n) c(n-d).
+If shift d = 0: (1/N)  c²(n) = (1/N)·N = 1 (because c(n) = ±1). If d  0 the value is -1/N
+(for N = 15: -1/15), which is  0 for large N.
+
+  Why it matters
+  Autocorrelation is a sharp peak (1) at zero shift and almost 0 everywhere else.
+  This is what lets the receiver lock onto the right code and ignore delayed copies.
+
+4.5 Single-user CDMA and BER
+
+User 0 sends x(n) = a0 c0(n), n = 0 ... N-1. Received: y(n) = h x(n) + w(n), with w(n) iid
+Gaussian noise, zero mean, variance ².
+Receiver correlates with c0(n):
+
+          (1/N)  y(n)c0(n) = h a0 (1/N)  c0²(n) + (1/N)  w(n)c0(n)
+                                     = h a0 + w
+
+Noise part w has mean 0 and variance ²/N: the noise power is reduced by N, while the
+signal is not. Hence
+
+                       SNRCDMA = |h|² N P / ² = N |h|² SNR N = spreading gain
+
+            BER = ½ ( 1 - ( N·SNR / (2 + N·SNR) ) )  1/(2 N SNR) Rayleigh fading
+
+ Example: N = 256, SNR = 15 dB
+  SNR = 101.5 = 31.62. BER = ½(1 - (256×31.62/(2+256×31.62))) = 6.175 × 10-5.
+
+                                                                                                                              - 18 -
+4.6 Multiuser CDMA and interference
+
+Two users: x(n) = a0c0(n) + a1c1(n). After correlating with c0:
+
+                = h a0 + h a1 r01 + w, r01 = (1/N)  c0(n) c1(n)
+
+The middle term is MUI = Multi User Interference: it appears because the users transmit
+simultaneously. Codes are random ±1 with equal probability, so E{c} = 0 and
+
+  E{r01} = 0.
+  E{r01²} = 1/N.
+  So MUI power = |h|² P1/N.
+Now signal and interference compete with noise, so we use SINR (Signal to Interference
+plus Noise Ratio):
+
+           SINR = |h|² P0 / (²/N + |h|² P1/N) = N |h|² P0 / (² + |h|² P1)
+
+For K+1 users (users 0 ... K): the denominator has the total power of all other users:
+
+                  SINR = N |h|² P0 / ( ² + |h|²  Pk ), k = 1 ... K
+
+ Example: 2 users, P0 = P1 = 15 dB, ² = 3, N = 256, |h|² = 1
+  P = 101.5 = 31.62. SINR = 256 × 31.62 / (3 + 31.62) = 233.81.
+
+4.7 Frequency-selective channel & the RAKE receiver
+
+When the channel has L taps h(0) ... h(L-1) (multipath with ISI): y(n) =  h(l) x(n-l) +
+w(n). For CDMA x(n) = a0c0(n).
+Correlate with the code shifted by l: because of the autocorrelation property, only the
+matching shift survives (the others are -1/N  0):
+
+                         r(l) = h(l) a0 + w(l), l = 0 ... L-1
+
+In vector form r = h a0 + w (each noise element has variance ²/N). We have L copies of
+the same symbol, each through a different tap: that is multipath diversity! Optimal
+combining is MRC:
+
+                          hH r / ||h||  RAKE receiver
+
+  Rake = "collects" the energy of each multipath finger and adds them smartly
+
+                                                                                                                              - 19 -
+      (MRC).
+  SNR = N ||h||² SNR. High-SNR BER = C(2L-1, L) (1/(2·N·SNR))L.
+  Diversity order = L (number of taps), plus spreading gain N.
+ Example: L = 3 taps, N = 256, SNR = 15 dB
+  BER = C(5,3) (1/(2×256×31.62))³ = (10/8)(1/(256×31.62))³  2.36 × 10-12 (tiny!).
+
+4.8 Near-far problem
+
+User 1 is close to the base station, user 0 is far. Suppose d0 = N d1 = 16 d1 (N = 256).
+Received power falls as P/d². User 1's signal is much stronger and its interference
+|h|²P/(N d1²) swamps the far user:
+The far user's power is P0 = P/d0² = P/(N d1²), the close user's is P1 = P/d1². Put in SINR:
+
+               SINR = [|h|²P/(N d1²)] / [ |h|²P/(N d1²) + ²/N ] < 1
+
+The signal and the interference have the SAME size, so SINR is below 1: the processing
+gain N is wasted by the distance difference (d0² = N d1²).
+A close interferer suppresses the far user's signal  communication is disrupted.
+
+  Important
+  This is the Near-Far problem of CDMA. The cure is power control: the base
+  station tells each user how much power to use so that all signals arrive with
+  similar power.
+
+                                                                                                                             - 20 -
+Part 5: MIMO
+
+Multiple Input Multiple Output - many antennas at both ends
+
+5.1 Why MIMO?
+
+Multiple antennas can do two jobs:
+  Reliability: diversity (we saw this: BER  1/SNRL).
+  Speed: send several different streams in parallel on the transmit antennas 
+      higher data rate.
+
+t antennas    r antennas
+
+TX hij RX
+
+           MIMO: every TX antenna reaches every RX antenna through a fading coefficient hij
+
+5.2 MIMO model
+
+t transmit antennas, r receive antennas. Transmit vector x (t×1), receive vector y (r×1),
+noise w (r×1), and the channel is an r×t matrix H:
+
+                                     y = H x + w y: r×1, H: r×t, x: t×1
+
+hij = coefficient between i-th receive and j-th transmit antenna (i-th row, j-th
+column). Total number of coefficients = r·t.
+ Example: 3×2 system (r = 3, t = 2)
+
+  y1 = h11x1 + h12x2 + w1
+  y2 = h21x1 + h22x2 + w2
+  y3 = h31x1 + h32x2 + w3. H is 3×2 with 6 coefficients.
+
+Special cases
+
+  SISO r = 1, t = 1: y = hx + w (ordinary single antenna).
+  SIMO t = 1 (one transmit, many receive): y = h x + w, h is r×1. This is receive
+
+      diversity / MRC.
+  MISO r = 1 (many transmit, one receive): y = hHx + w.
+
+                                                                                                                              - 21 -
+Noise: each wi is Gaussian, zero mean, variance ², and iid (independent). So E{wiwj*} = 0
+for i  j and the covariance matrix is
+
+                                 E{ w wH } = ² Ir×r identity matrix
+
+ Example: r = 3, ² = -3 dB
+  ² = 10-0.3  ½, so R = ½ I3×3 = diag(½, ½, ½).
+
+5.3 MIMO receiver: Zero Forcing (ZF)
+
+Goal: recover the transmit vector x from y = Hx + w.
+  If r = t and H is invertible: simply x = H-1 y.
+  If r > t: more equations than unknowns, H is not square, no inverse. Use least
+
+      squares: choose x to minimise ||y - Hx||².
+Differentiate with respect to the vector x (rules: d(cTx)/dx = c, and d(xTPx)/dx = 2Px if
+P = PT) and set to 0:
+
+2 HTy = 2 HTH x   ZERO FORCING receiver (H^H for complex H)
+x = (HHH)-1 HH y
+
+(HHH)-1HH is the pseudo-inverse of H. It acts as a left inverse: (HHH)-1HH·H = I. So the
+ZF receiver multiplies y by the pseudo-inverse.
+
+ Example: 3×2 channel H = [[2, 3], [1, 3], [4, 2]]
+  HHH = [[21, 17], [17, 22]]. Its inverse = (1/(21·22 - 17²)) [[22, -17], [-17, 21]] =
+  [[0.1272, -0.0983], [-0.0983, 0.1214]].
+  Pseudo-inverse = [[-0.0405, -0.1676, 0.3121], [0.1676, 0.2659, -0.1503]].
+  x1 = -0.0405y1 - 0.1676y2 + 0.3121y3 and x2 = 0.1676y1 + 0.2659y2 - 0.1503y3.
+
+BER of the ZF receiver
+
+For BPSK with H having iid Rayleigh entries (average power 1), ZF behaves like receive
+MRC with L = r - t + 1 antennas:
+
+                  BER  C(2L-1, L) (1/(2·SNR))L, L = r - t + 1
+
+ Example: 3×2 MIMO, SNR = 25 dB, ZF
+  L = 3 - 2 + 1 = 2. SNR = 102.5 = 316.23. BER = (3/4)(1/SNR²) = 7.5 × 10-6.
+
+                                      - 22 -
+5.4 MISO and transmit beamforming
+
+MISO = Multiple Tx antennas, single Rx antenna. For 1×2: y = [h1 h2] [x1 x2]T + w. If the
+transmitter knows the channel (CSI = Channel State Information) it sends the same
+symbol x from both antennas, weighted by the conjugate channel:
+
+x = (1/||h||) [h1* ; h2*] x  transmit beamformer
+     y = ||h|| x + w
+
+SNR = ||h||² P / ² = same as MRC. So transmit beamforming achieves MRC
+performance and BER = C(2L-1,L)(1/(2SNR))L with L = number of TX antennas.
+Drawback: CSI is needed at the transmitter.
+
+ Example: h1 = 2 + j, h2 = 1 - 2j
+  ||h|| = (4+1+1+4) = 10. x = (1/10) [2 - j ; 1 + 2j] x. Then y = 10 x + w.
+
+Example: 1×3 MISO, SNR = 25 dB
+ L = 3: BER = C(5,3)(1/(2·316.2))³ = (10/8)(1/102.5)³ = 6.3 × 10-8.
+
+5.5 Alamouti code - no CSI at the transmitter
+
+Alamouti = a Space-Time Block Code. It gives diversity without knowing the channel
+at the transmitter - very practical. Take 2 TX antennas, 1 RX antenna, and send 2
+symbols x1, x2 over 2 time slots.
+
+  Time 1: antenna 1 sends x1, antenna 2 sends x2: y1 = h1x1 + h2x2 + w1.
+  Time 2: antenna 1 sends -x2*, antenna 2 sends x1*: y2 = -h1x2* + h2x1* + w2.
+Take the conjugate of y2: y2* = h2* x1 - h1* x2 + w2*. Stack with y1:
+
+                [y1 ; y2*] = [h1 h2 ; h2* -h1*] [x1 ; x2] + [w1 ; w2*]
+               = g1 x1 + g2 x2 + w, g1 = [h1 ; h2*], g2 = [h2 ; -h1*]
+
+Key fact: g1Hg2 = h1*h2 - h2h1* = 0. The columns are orthogonal, hence the name OSTBC
+(Orthogonal Space-Time Block Code). To decode:
+
+                  (g1H/||g1||) y = ||g1|| x1 + w (g2 term vanishes)
+                             (g2H/||g2||) y = ||g2|| x2 + w
+
+||g1|| = ||g2|| = ||h||. Noise stays at variance ². Each symbol has power P/2 (total power P
+
+                                                                             - 23 -
+is shared), so
+
+                SNR = ||h||² (P/2)/² = ½ · SNRMRC
+
+         BER = C(2L-1, L) (1/(2 · ½ SNR))L  L = 2: BER = 3/SNR²
+
+Example: 1×2, SNR = 25 dB, Alamouti
+ BER = 3/(102.5)² = 3/105 = 3 × 10-5. (Compared with 3/4 /SNR² for beamforming:
+ 4× more, the price of no CSI.)
+
+Example: decoding with h1 = 2 + j, h2 = 1 - 2j
+ g1 = [2 + j ; 1 + 2j], g2 = [1 - 2j ; -2 + j]. Check orthogonality: g1Hg2 = 0. ||g|| = 10.
+
+ x1: (1/10)[(2 - j)y1 + (1 - 2j)y2*]. x2: (1/10)[(1 + 2j)y1 - (2 + j)y2*].
+
+5.6 SVD - the powerful tool for MIMO
+
+SVD = Singular Value Decomposition. It lets us study the MIMO channel in a simple way.
+Any r×t matrix H can be written
+
+                                    H = U  VH
+
+  U (r×t): columns are orthonormal, UHU = I.
+  V (t×t): unitary, VHV = VVH = I.
+   (t×t): diagonal with singular values 1  2  ...  t  0 (non-negative, in
+
+      decreasing order). Number of non-zero singular values = rank of H.
+ Example: is it a valid SVD?
+
+  H = diag(1, 5) with U = V = I gives 1 = 1 < 2 = 5  NOT valid (not
+  decreasing).
+  Valid: H = [[0,1],[1,0]] · diag(5, 1) · [[0,1],[1,0]], 1 = 5 > 2 = 1.
+  H = [[1,2],[1,-2]] has 1 = 22 > 2 = 2. H = [1; 1] (2×1) has 1 = 2.
+
+SVD turns MIMO into parallel channels
+
+  y = UVHx + w. At the receiver multiply by UH:  = UHy = VHx + w.
+  At the transmitter use precoding x = V x. Then VHV = I and:
+
+                           i = i xi + wi, i = 1, 2, ..., t t parallel, independent channels
+
+                                                                                 - 24 -
+So t symbols can be sent in parallel, each over its own channel with gain i and noise
+variance ². This is spatial multiplexing (higher data rate).
+
+5.7 MIMO capacity and Water Filling
+
+For the i-th parallel channel, SNRi = i² Pi/², where Pi = E|xi|² is the power given to it.
+Shannon rate = log(1 + SNRi). Sum over the t channels, with total power limit Pi = P:
+
+Capacity = max  log( 1 + i² Pi/² ) subject to  Pi = P
+
+This is a constrained optimisation, solved with a Lagrange multiplier . Result:
+
+           Pi = ( 1/ - ²/i² )+ (x)^+ = x if x  0, else 0
+
+ comes from Pi = P. The algorithm is called WATER FILLING: think of a vessel whose
+floor is ²/i² (high floor = bad channel); pour in water (power) up to level 1/. Good
+channels get more power; very bad channels may get none.
+
+grey = ²/i² (bad channel = high floor)
+
+                                                    water level 1/
+
+P1 P2 P3
+
+channel 1  channel 2                    channel 3
+
+           water filling for the 3×3 example below
+
+Example: 3×3 channel, ² = 0 dB = 1, total power P = 3 dB  2
+ H = [[2,-6,0],[3,4,0],[0,0,2]].
+ Columns are orthogonal (c1Hc2 = -12 + 12 = 0). Normalise columns: singular values
+ 52, 13, 2 (re-ordered to decrease: 1 = 52 > 2 = 13 > 3 = 2).
+ Channels: 1 = 52 x1 + w1, 2 = 13 x2 + w2, 3 = 2 x3 + w3. (3 decoupled channels)
+ P1 + P2 + P3 = 2  1/ = (2 + 1/52 + 1/13 + 1/4)/3 = 0.7821.
+ P1 = 0.7821 - 1/52 (-1.18 dB), P2 = 0.7821 - 1/13 (-1.52 dB), P3 = 0.7821 - 1/4
+ (-2.74 dB).
+
+Observe
+The power allocated decreases as the channel gain i decreases: strongest
+channel gets most power.
+
+                                                                                       - 25 -
+Part 6: OFDM
+
+Orthogonal Frequency Division Multiplexing - the heart of 4G and WiFi
+
+6.1 Where is OFDM used?
+
+  4G: LTE, LTE-A (LTE Advanced) and WiMAX.
+  WiFi / WLAN (Wireless Local Area Network): 802.11a, 802.11g, 802.11n, 802.11ac.
+  It is the key technology for wireless broadband (large bandwidth).
+
+6.2 The problem with a single wide carrier
+
+Single carrier with B = 10 MHz: symbol time T = 1/B = 1/(10 MHz) = 0.1 µs. Delay
+spread of the channel is Td  2 - 3 µs.
+
+                        T = 0.1 µs << Td  2 µs  ISI!
+
+Bigger bandwidth means shorter symbols, so ISI becomes a significant challenge in
+broadband systems. How to beat it?
+
+6.3 Idea: break the band into many narrow subbands
+
+Divide B into N small subbands and put one subcarrier in each. Each subband has
+bandwidth B/N, so the symbol time becomes N/B (N times longer).
+ Example: B = 10 MHz, N = 1000 subbands
+
+  Bandwidth of each subband = 10 MHz/1000 = 10 kHz.
+  Symbol time in each subband T = 1/10 kHz = 100 µs.
+  T = 100 µs >> Td = 2 µs  No ISI!
+
+                                     total bandwidth B (N subcarriers)
+
+                                      N subcarriers, spacing F0 = B/N F0=B/N
+
+A system with many subbands and many subcarriers = Multi Carrier Modulation
+(MCM). It is the basis of OFDM.
+
+                                                                                                                              - 26 -
+6.4 MCM mathematics
+
+Subcarrier spacing F0 = B/N. The k-th subcarrier is at frequency kF0, carrying symbol
+Xk: signal Xk ej2kF0t. The net transmitted signal is the sum over all N subcarriers (like a
+Fourier series):
+
+                                x(t) =  Xk ej2 k F0 t
+
+To get symbol Xl back, correlate with e-j2lF0t over one period 1/F0:
+
+                F0  e-j2 l F0 t x(t) dt =  Xk F0 ej2(k-l)F0t dt = Xl
+
+Because the integral is 1 if k = l and 0 if k  l. This is orthogonality (that is the "O" of
+OFDM): subcarriers do not disturb each other even though their spectra overlap.
+
+  Practical issue
+  Problem: generating x(t) with hundreds of oscillators is hard. Solution: use the
+  IFFT / FFT and a Cyclic Prefix (CP).
+
+6.5 IFFT at the transmitter, FFT at the receiver
+
+x(t) is band-limited to Fmax = B/2, so by Nyquist we sample at 2Fmax = B. Sampling
+interval = 1/B = T, and the l-th sample is at t = l/B. Put t = l/B and F0 = B/N:
+
+                                x(l) =  Xk ej2 k l/N
+
+This is exactly the Inverse DFT (IDFT / IFFT) of the symbols X0, ..., XN-1! So:
+  Transmitter: take N-point IFFT of the symbols  samples x(0) ... x(N-1)  send
+      through the channel.
+  Receiver: take N-point FFT of the received samples  get back X0 ... XN-1.
+  Key principle
+  IFFT at the transmitter + FFT at the receiver = the key principle of OFDM.
+
+6.6 Cyclic Prefix (CP)
+
+Real channel is frequency selective: y(n) = h(0)x(n) + h(1)x(n-1) + ... + h(L-1)x(n-L+1).
+When two OFDM symbols are sent one after another, the first few samples of the second
+symbol get contaminated by the tail of the first: Inter Block Interference (IBI). We must
+avoid IBI.
+
+                                                                                                                             - 27 -
+Solution: copy the last L samples of the symbol and put them in front as a prefix:
+
+      [ x(N-L) ... x(N-1) | x(0) x(1) ... x(N-1) ] prefix = last L samples
+
+  The receiver removes the CP: those samples were the ones hit by IBI, so throwing
+      them away removes the interference.
+
+  The remaining samples see a circular convolution: y = h  x.
+  FFT turns circular convolution into multiplication:
+
+                                 Y(k) = H(k) · X(k) k = 0 ... N-1
+
+Here H(k) = N-point FFT of [h(0) h(1) ... h(L-1) 0 ... 0] (N - L zeros). So every subcarrier
+just gets multiplied by one number H(k): each subcarrier experiences flat fading.
+
+  Beautiful result
+  OFDM converts one frequency-selective channel into N flat-fading channels. ISI
+  is gone, and the receiver is simple (one multiplication per subcarrier).
+
+6.7 OFDM block diagrams
+
+X0, X1, ... , XN-1 symbols in
+
+S/P                            IFFT  P/S               add CP  channel
+
+TRANSMITTER
+
+                                     OFDM transmitter
+
+S/P = serial to parallel (loads symbols onto subcarriers), P/S = parallel to serial, CP =
+cyclic prefix.
+
+samples from channel
+
+remove CP                      S/P   FFT               detect  detected Xk
+
+RECEIVER
+                                                OFDM receiver
+
+Detected symbols X(k) are not always equal to X(k) because of noise (that is the bit
+error).
+
+                                                                                      - 28 -
+6.8 BER of OFDM
+
+With noise: y = h  x + w  after FFT: Y(k) = H(k)X(k) + W(k). The noise samples w(l)
+are iid Gaussian (mean 0, variance ²). Taking the FFT adds N of them: E{W(k)} = 0 and
+E{|W(k)|²} = N².
+Channel taps h(l) are complex Gaussian (Rayleigh) with E{h(l)} = 0, E|h(l)|² = 1 and are
+uncorrelated (uncorrelated scattering). Then H(k) =  h(l)e-j2kl/N is also Rayleigh
+with average power E|H(k)|² = L.
+Per-subcarrier SNR at the receiver:
+
+              SNRr = |H(k)|² P/(N ²), average SNRr = L P/(N ²)
+
+Since each subcarrier is a Rayleigh-faded BPSK link with effective SNR (L/N)·SNR (SNR =
+P/² = transmit SNR):
+
+                BER = ½ ( 1 - ( (L/N)SNR / (2 + (L/N)SNR) ) )
+
+ Example: L = 16 taps, N = 256 subcarriers, SNR = 35 dB
+  SNR = 103.5. L/N = 16/256. BER = 2.5 × 10-3.
+
+Note: this is single-antenna OFDM; to improve BER further, combine OFDM with the MIMO
+ideas of Part 5 (that is what LTE does).
+
+                                                                                                                              - 29 -
+Formula Sheet (revise this!)
+
+one place for every important result
+Channel
+
+   h =  ai e-j2 fc i ; y = h x + n
+   Rayleigh: fA(a) = 2a e-a², phase uniform
+BER AWGN (BPSK)
+   Q(SNR)  ½ e-SNR/2
+BER Rayleigh
+   ½(1 - (SNR/(2+SNR)))  1/(2 SNR)
+Deep fade
+   a < 1/SNR , PDF  1/SNR (L antennas: 1/(L!·SNRL))
+MRC
+   w = h/||h|| , SNR = ||h||² P/²
+BER, L antennas
+    C(2L-1, L)(1/(2 SNR))L ; diversity order d = L
+Antenna spacing
+   dmin = /2 ,  = c/fc
+Delay spread
+    = gii/gi ;  = (gi(i - )²/gi)
+ISI / coherence
+   ISI if  > T ; Bc = 1/ ; flat if Bs < Bc
+Doppler
+   Fd = (v cos /c) fc ; Tc = 1/(4Fd)
+CDMA
+   SNR = N·SNR ; BER  1/(2N·SNR) ; SINR = N|h|²P0/(² + |h|²Pk)
+Rake
+   BER  C(2L-1,L)(1/(2N·SNR))L (L = taps)
+MIMO
+   y = Hx + w ; ZF: x = (HHH)-1HHy , L = r - t + 1
+
+                                                                                                                             - 30 -
+Beamforming / Alamouti
+   x = h*/||h|| · x (needs CSI) ; Alamouti SNR = ½·MRC, BER(2 Tx) = 3/SNR²
+
+SVD
+   H = UVH  i = ixi + wi
+
+Capacity
+    log(1 + i²Pi/²) ; Pi = (1/ - ²/i²)+ (water filling)
+
+OFDM
+   x(l) = IFFT of X ; Y(k) = H(k)X(k) ; BER = ½(1 - ((L/N)SNR/(2+(L/N)SNR)))
+
+                                                                                                                             - 31 -
+
